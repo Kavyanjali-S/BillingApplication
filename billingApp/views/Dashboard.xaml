@@ -1,0 +1,36 @@
+﻿<Window x:Class="billingApp.views.Dashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:billingApp.views"
+        mc:Ignorable="d"
+        Title="dashboard" Height="450" Width="800">
+    <Grid Margin="0,0,0,-6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="109*"/>
+            <RowDefinition Height="108*"/>
+        </Grid.RowDefinitions>
+        <Label Content="billling system" HorizontalAlignment="Center" Margin="0,24,0,0" VerticalAlignment="Top" Width="152" Height="60" FontSize="24"/>
+        <Label x:Name="Product_Name" Content="Product Name" HorizontalAlignment="Left" Margin="128,142,0,0" VerticalAlignment="Top"/>
+        <Label Content="Price" HorizontalAlignment="Left" Margin="245,142,0,0" VerticalAlignment="Top" Width="57"/>
+        <Label Content="Quantity" HorizontalAlignment="Left" Margin="324,142,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.821,-0.302"/>
+        <TextBox x:Name="txtName" HorizontalAlignment="Left" Margin="128,185,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="86"/>
+        <TextBox x:Name="txtPrice" HorizontalAlignment="Left" Margin="245,185,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="57"/>
+        <TextBox x:Name="txtQuantity" TextWrapping="Wrap" Text="TextBox" Margin="324,185,400,15"/>
+        <Button x:Name="btnAddItem" Content="Add Item" HorizontalAlignment="Left" Margin="245,36,0,0" VerticalAlignment="Top" Width="82" Height="23" Grid.Row="1" Click="AddItem_Click"/>
+        <DataGrid x:Name="dataGrid" AutoGenerateColumns="False" Margin="464,137,-13,5" Grid.RowSpan="2" RenderTransformOrigin="0.519,0.395">
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Product Name" Binding="{Binding Name}" />
+                <DataGridTextColumn Header="Price (₹)" Binding="{Binding Price}" />
+                <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" />
+                <DataGridTextColumn Header="Total Amount" Binding="{Binding Total}" />
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Label x:Name="lblTotal" Content="Total: ₹ 0" HorizontalAlignment="Left" Margin="128,240,0,0" VerticalAlignment="Top" Grid.Row="1"/>
+
+    </Grid>
+</Window>
